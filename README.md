@@ -2,7 +2,7 @@
 
 [![Auto Update SSQ & Export Candidate Pool](https://github.com/shady711xx/ssq-predict/actions/workflows/update_ssq.yml/badge.svg)](https://github.com/shady711xx/ssq-predict/actions/workflows/update_ssq.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-81%20passed-success.svg)](https://github.com/shady711xx/ssq-predict/actions)
+[![Tests](https://img.shields.io/badge/tests-123%20passed-success.svg)](https://github.com/shady711xx/ssq-predict/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 > **AI 机器学习集成模型 + 博弈论反大众防分奖算法 + 传统梅花易数河图五行终审**
@@ -38,20 +38,20 @@
 ### 3. 彩票店现场 3 步起卦选号
 
 ```text
-       ① 选模式               ② 输入心动数字              ③ 一念起卦终审
-[ 稳健保底 / 冲大奖型 ]  ➔  [ 随缘生成 或 手动输入 ]  ➔  [ 锁定 5 注 · 一键复制打票 ]
+       ① 选模式                 ② 输入心动数字              ③ 一念起卦终审
+[ 稳健科学池 / 纯梅花直选 ]  ➔  [ 随缘生成 或 手动输入 ]  ➔  [ 锁定 5 注 · 一键复制打票 ]
 ```
 
 1. **选择模式**：
-   - 🛡️ **稳健保底型（默认）**：5 注号码保证 **5 个不同蓝球全覆盖**，红球重合度极低，单球跨注最多出现 2 次，追求最大化中小奖覆盖率与防撞号；
-   - 🎯 **冲大奖型**：通过综合模型分与大众回避率**锁定唯一高价值蓝球**，集中火力猛攻一、二等奖。
+   - 🛡️ **稳健科学池（5不同蓝，默认）**：基于云端机器学习 + 博弈论反大众生成的 Top 20 冻结候选池，结合梅花易数挑出 5 注，保证 **5 个不同蓝球覆盖**、两两红球重叠 $\le 1$、单球跨注最多出现 2 次；
+   - ☯️ **纯梅花直选（零数学演算）**：**完全脱离机器学习与博弈论**，也不依赖云端候选池（断网/未更新时也可随时使用），纯粹根据当下时辰、心动数字、主/互/变卦、动爻与河图五行直接推演出 5 注，同样保证 5 注蓝球不重样。
 2. **核对时辰与报数**：
    - 页面自动带入当前购彩时间，并自动精准换算为中国传统十二地支时辰（如亥时、戌时等）；
    - 心动报数：可直接点击 **「🎲 随缘报数」**，或手动输入你当下脑海中浮现的 1~3 个数字（如 `3 8`、生日、门牌等）。
 3. **起卦终审锁定 5 注**：
    - 点击 **「🔮 起卦锁定 5 注号码」**；
-   - 页面毫秒级为你排出主卦、互卦、动爻、变卦，给出卦象总断（吉凶评级与五行喜忌），并按**河图五行契合度**从 Top 20 候选池里挑选出最佳 5 注；
-   - 点击 **「📋 复制 5 注投注单」**，即可直接出示给彩票店老板打票！
+   - 页面毫秒级为你排出主卦、互卦、动爻、变卦，给出卦象总断（吉凶评级与五行喜忌），并按你选定的模式生成最终 5 注（支持本地起卦记录与自动对账）；
+   - 点击 **「📋 一键复制 5 注号码 (含卦象)」**，即可直接出示给彩票店老板打票！
 
 ---
 
@@ -135,8 +135,9 @@ python main.py update
 # 2. 重新训练模型并导出 Top 20 候选池（生成 docs/data/pool.json 与 reports/latest_pool.json）
 python main.py export-pool
 
-# 3. 本地命令行终端体验梅花易数现场选号
+# 3. 本地命令行终端体验梅花易数现场选号（支持稳健科学池与纯梅花直选）
 python main.py meihua --mode balanced --numbers 3 8
+python main.py meihua --mode pure_meihua --numbers 3 8
 
 # 4. 自动核对往期中奖注单并输出对账报表
 python main.py check
@@ -144,7 +145,7 @@ python main.py check
 # 5. 运行长周期滚动消融回测 (100 期 Walk-Forward 回测)
 python main.py backtest --draws 100 --seed 42
 
-# 6. 执行全工程 81 项严格自动化测试套件
+# 6. 执行全工程 123 项严格自动化测试套件（含前后端 JS 一致性校验）
 pytest -v
 ```
 
@@ -173,7 +174,7 @@ ssq-predict/
 │   ├── meihua.py              # 标准化梅花易数排盘、体用五行生克与终审搜索
 │   ├── backtest.py            # 滚动消融回测与 100 次蒙特卡洛随机基准对比
 │   └── predictor.py           # 候选池导出与自动核对流水线
-├── tests/                     # 完整测试套件（81 passed，涵盖防泄漏、体用生克、防撞号等）
+├── tests/                     # 完整测试套件（123 passed，含防泄漏、体用生克、前后端 JS 一致性等）
 ├── data/
 │   ├── ssq.db                 # 本地轻量 SQLite 数据库（由 CSV 自动种子化）
 │   └── ssq_history.csv        # 2003 年至今 3,530 期真实历史开奖种子数据
