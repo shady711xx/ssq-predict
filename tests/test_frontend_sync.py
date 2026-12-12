@@ -217,6 +217,42 @@ class TestFrontendBackendSync:
 
         self._assert_sync(py_res, js_res, mode=mode)
 
+    def test_scenario_7_pure_meihua_zero_ml(self):
+        """Scenario 7: pure_meihua mode (no candidate pool), numbers [3, 8], 戌时 (20:30)."""
+        dt = datetime(2026, 12, 12, 20, 30)
+        numbers = [3, 8]
+        mode = "pure_meihua"
+        gamma = 1.0
+
+        py_res = select_meihua_tickets(
+            None, purchase_dt=dt, numbers=numbers, mode=mode, gamma=gamma
+        )
+        js_res = _run_js_meihua(
+            None, purchase_dt=dt, numbers=numbers, mode=mode, gamma=gamma
+        )
+
+        self._assert_sync(py_res, js_res, mode=mode)
+        for pt, jt in zip(py_res["selected_tickets"], js_res["selected"]):
+            assert pt["meihua_basis"] == jt["meihua_basis"]
+
+    def test_scenario_8_pure_meihua_single_number(self):
+        """Scenario 8: pure_meihua mode, single number [16], 子时 (00:15)."""
+        dt = datetime(2026, 12, 12, 0, 15)
+        numbers = [16]
+        mode = "pure_meihua"
+        gamma = 1.0
+
+        py_res = select_meihua_tickets(
+            None, purchase_dt=dt, numbers=numbers, mode=mode, gamma=gamma
+        )
+        js_res = _run_js_meihua(
+            None, purchase_dt=dt, numbers=numbers, mode=mode, gamma=gamma
+        )
+
+        self._assert_sync(py_res, js_res, mode=mode)
+        for pt, jt in zip(py_res["selected_tickets"], js_res["selected"]):
+            assert pt["meihua_basis"] == jt["meihua_basis"]
+
     def _assert_sync(self, py_res: Dict[str, Any], js_res: Dict[str, Any], mode: str):
         """Verify 100% equivalence across all dimensions."""
         py_hex = py_res["hexagram_info"]

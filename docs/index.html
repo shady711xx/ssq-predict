@@ -693,12 +693,12 @@
     <div class="form-group">
       <div class="form-label"><span>选号模式</span></div>
       <div class="mode-switch">
-        <div class="mode-tab active" data-mode="balanced">稳健保底 (5不同蓝)</div>
-        <div class="mode-tab" data-mode="jackpot">冲大奖型 (锁单蓝)</div>
+        <div class="mode-tab active" data-mode="balanced">稳健科学池 (5不同蓝)</div>
+        <div class="mode-tab" data-mode="pure_meihua">纯梅花直选 (零数学)</div>
       </div>
     </div>
 
-    <div class="form-group" style="margin-top: -2px;">
+    <div class="form-group" id="gamma-group" style="margin-top: -2px;">
       <div class="form-label">
         <span>梅花融合权重 (Gamma)</span>
         <span id="gamma-label" style="color: #c7d2fe;">30%</span>
@@ -869,21 +869,24 @@ function calculateHexagrams(upperNum, lowerNum, movingLine) {
     main: {
       name: `${BAGUA_CONFIG[upperNum].name}${BAGUA_CONFIG[lowerNum].name}`,
       upper: BAGUA_CONFIG[upperNum], lower: BAGUA_CONFIG[lowerNum],
+      upperNum, lowerNum,
       symbol: `${BAGUA_CONFIG[upperNum].symbol}${BAGUA_CONFIG[lowerNum].symbol}`
     },
     mutual: {
       name: `${BAGUA_CONFIG[upperMutNum].name}${BAGUA_CONFIG[lowerMutNum].name}`,
       upper: BAGUA_CONFIG[upperMutNum], lower: BAGUA_CONFIG[lowerMutNum],
+      upperNum: upperMutNum, lowerNum: lowerMutNum,
       symbol: `${BAGUA_CONFIG[upperMutNum].symbol}${BAGUA_CONFIG[lowerMutNum].symbol}`
     },
     transformed: {
       name: `${BAGUA_CONFIG[transUpperNum].name}${BAGUA_CONFIG[transLowerNum].name}`,
       upper: BAGUA_CONFIG[transUpperNum], lower: BAGUA_CONFIG[transLowerNum],
+      upperNum: transUpperNum, lowerNum: transLowerNum,
       symbol: `${BAGUA_CONFIG[transUpperNum].symbol}${BAGUA_CONFIG[transLowerNum].symbol}`
     },
-    ti: { position: tiPosition, name: BAGUA_CONFIG[tiNum].name, element: BAGUA_CONFIG[tiNum].element },
-    yong: { position: yongPosition, name: BAGUA_CONFIG[yongNum].name, element: BAGUA_CONFIG[yongNum].element },
-    transYong: { name: BAGUA_CONFIG[transYongNum].name, element: BAGUA_CONFIG[transYongNum].element }
+    ti: { position: tiPosition, num: tiNum, name: BAGUA_CONFIG[tiNum].name, element: BAGUA_CONFIG[tiNum].element },
+    yong: { position: yongPosition, num: yongNum, name: BAGUA_CONFIG[yongNum].name, element: BAGUA_CONFIG[yongNum].element },
+    transYong: { num: transYongNum, name: BAGUA_CONFIG[transYongNum].name, element: BAGUA_CONFIG[transYongNum].element }
   };
 }
 
@@ -1008,8 +1011,125 @@ function scoreTicketMeihua(reds, blue, weights) {
   return redMean + 1.5 * blueW;
 }
 
+function generatePureMeihuaTickets(date, numbers, targetCount = 5) {
+  if (!numbers || numbers.length === 0) numbers = [3, 8];
+  const shichenNum = getShichenNum(date);
+  const [uNum, lNum, movLine] = parseUserNumbers(numbers, shichenNum);
+  const hex = calculateHexagrams(uNum, lNum, movLine);
+  const fortune = evaluateDivination(hex);
+  const weights = fortune.weights;
+  const favSet = new Set(fortune.favored);
+
+  const mutU = hex.mutual.upperNum;
+  const mutL = hex.mutual.lowerNum;
+  const transU = hex.transformed.upperNum;
+  const transL = hex.transformed.lowerNum;
+  const tiNum = hex.ti.num;
+  const yongNum = hex.yong.num;
+  const transYongNum = hex.transYong.num;
+  const sumNums = numbers.reduce((a, b) => a + b, 0);
+  const num0 = numbers[0];
+
+  // 1. Select targetCount distinct blue balls prioritizing favored Wuxing
+  const blueCandidates = Array.from({ length: 16 }, (_, idx) => idx + 1);
+  blueCandidates.sort((a, b) => {
+    const wa = weights[getBallWuxing(a)] || 0;
+    const wb = weights[getBallWuxing(b)] || 0;
+    if (wb !== wa) return wb - wa;
+    const ka = (a * 7 + uNum * 3 + lNum * 5 + movLine + shichenNum) % 16;
+    const kb = (b * 7 + uNum * 3 + lNum * 5 + movLine + shichenNum) % 16;
+    return ka !== kb ? ka - kb : a - b;
+  });
+  const chosenBlues = blueCandidates.slice(0, targetCount);
+
+  // 2. Build Wuxing-aligned red ball pool
+  const allRedsSorted = Array.from({ length: 33 }, (_, idx) => idx + 1).sort((a, b) => {
+    const wa = weights[getBallWuxing(a)] || 0;
+    const wb = weights[getBallWuxing(b)] || 0;
+    return wb !== wa ? wb - wa : a - b;
+  });
+  let preferredPool = allRedsSorted.filter(r => (weights[getBallWuxing(r)] || 0) >= 0);
+  if (preferredPool.length < 12) preferredPool = allRedsSorted.slice(0, 18);
+
+  const perspectives = [
+    [`本卦「${hex.main.name}」立极`, [uNum, lNum, movLine, shichenNum, uNum + lNum, uNum * lNum]],
+    [`互卦「${hex.mutual.name}」推演`, [mutU, mutL, movLine, shichenNum + 1, mutU + mutL, sumNums]],
+    [`变卦「${hex.transformed.name}」归元`, [transU, transL, movLine, shichenNum + 2, transU + transL, transYongNum + tiNum]],
+    [`体用「${hex.ti.name}/${hex.yong.name}」取象`, [tiNum, yongNum, transYongNum, shichenNum + 3, tiNum + yongNum, num0]],
+    ['全卦五气合参', [uNum + mutU, lNum + mutL, transU + transL, movLine + shichenNum, sumNums + movLine, tiNum * yongNum]],
+  ];
+
+  const selected = [];
+  const seenRedSets = new Set();
+  const poolLen = preferredPool.length;
+
+  for (let i = 0; i < targetCount; i++) {
+    const [basisName, seeds] = perspectives[i % perspectives.length];
+    let attempt = 0;
+    let reds = [];
+    while (true) {
+      reds = [];
+      for (let k = 0; k < 6; k++) {
+        let idx = (seeds[k] * (k + 1) + i * 7 + attempt * 3 + movLine + shichenNum) % poolLen;
+        while (reds.includes(preferredPool[idx])) {
+          idx = (idx + 1) % poolLen;
+        }
+        reds.push(preferredPool[idx]);
+      }
+      reds.sort((a, b) => a - b);
+      const redKey = reds.join(',');
+      if (!seenRedSets.has(redKey) || attempt >= 20) {
+        seenRedSets.add(redKey);
+        break;
+      }
+      attempt++;
+    }
+
+    const blue = chosenBlues[i];
+    const rawM = scoreTicketMeihua(reds, blue, weights);
+    const matchedFavReds = reds.filter(r => favSet.has(getBallWuxing(r)));
+    selected.push({
+      original_rank: i + 1,
+      reds,
+      blue,
+      composite_score: 0.0,
+      meihua_score: Math.round(rawM * 10000) / 10000,
+      norm_composite: 0.0,
+      final_meihua_score: Math.round(rawM * 10000) / 10000,
+      matched_fav_reds: matchedFavReds,
+      blue_wuxing: getBallWuxing(blue),
+      meihua_basis: basisName,
+    });
+  }
+
+  let actualMaxOverlap = 0;
+  for (let i = 0; i < selected.length; i++) {
+    for (let j = i + 1; j < selected.length; j++) {
+      const s1 = new Set(selected[i].reds);
+      let ov = 0;
+      for (const r of selected[j].reds) if (s1.has(r)) ov++;
+      if (ov > actualMaxOverlap) actualMaxOverlap = ov;
+    }
+  }
+
+  return {
+    hex,
+    fortune,
+    selected,
+    shichenNum,
+    lockedElement: null,
+    lockedBlue: null,
+    actualMaxOverlap,
+    constraintsRelaxed: false,
+    relaxationReason: '',
+  };
+}
+
 // Pruned DFS ticket selector (100% equivalent to Python DFS)
 function selectMeihuaTickets(pool, date, numbers, mode, gamma) {
+  if (mode === 'pure_meihua') {
+    return generatePureMeihuaTickets(date, numbers, 5);
+  }
   const shichenNum = getShichenNum(date);
   const [uNum, lNum, movLine] = parseUserNumbers(numbers, shichenNum);
   const hex = calculateHexagrams(uNum, lNum, movLine);
@@ -1234,6 +1354,20 @@ document.querySelectorAll('.mode-tab').forEach(tab => {
     document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
     currentMode = tab.dataset.mode;
+    const gammaGroup = document.getElementById('gamma-group');
+    if (gammaGroup) {
+      gammaGroup.style.display = currentMode === 'pure_meihua' ? 'none' : 'flex';
+    }
+    const btnDivine = document.getElementById('btn-divine');
+    if (btnDivine && currentMode === 'pure_meihua') {
+      btnDivine.disabled = false;
+      btnDivine.style.opacity = '1';
+      btnDivine.style.cursor = 'pointer';
+    } else if (btnDivine && (!POOL_DATA || !POOL_DATA.pools)) {
+      btnDivine.disabled = true;
+      btnDivine.style.opacity = '0.5';
+      btnDivine.style.cursor = 'not-allowed';
+    }
   });
 });
 
@@ -1345,14 +1479,17 @@ function renderMeta(data) {
 
 // Perform Divination
 function runDivination() {
-  if (!POOL_DATA || !POOL_DATA.pools) {
-    showToast('正在加载候选池数据，请稍候...');
-    return;
-  }
-  const pool = POOL_DATA.pools[currentMode];
-  if (!pool || (Array.isArray(pool) ? pool.length === 0 : Object.keys(pool).length === 0)) {
-    showToast('该模式候选池暂无数据');
-    return;
+  let pool = null;
+  if (currentMode !== 'pure_meihua') {
+    if (!POOL_DATA || !POOL_DATA.pools) {
+      showToast('正在加载候选池数据，请稍候...');
+      return;
+    }
+    pool = POOL_DATA.pools[currentMode];
+    if (!pool || (Array.isArray(pool) ? pool.length === 0 : Object.keys(pool).length === 0)) {
+      showToast('该模式候选池暂无数据');
+      return;
+    }
   }
 
   const dt = new Date(timeInput.value || Date.now());
@@ -1399,7 +1536,10 @@ function runDivination() {
     ? `动态锁定单蓝 ${String(lastResult.lockedBlue).padStart(2, '0')}`
     : '蓝球去重通过';
 
-  if (currentMode === 'jackpot' && lastResult.lockedElement && lastResult.lockedBlue) {
+  if (currentMode === 'pure_meihua') {
+    lockBanner.style.display = 'block';
+    lockBanner.textContent = '☯️ 纯梅花易数直选：零概率模型 · 零博弈论演算 · 100% 由主互变卦与河图五行直接推演';
+  } else if (currentMode === 'jackpot' && lastResult.lockedElement && lastResult.lockedBlue) {
     lockBanner.style.display = 'block';
     lockBanner.textContent = `🎯 已按当刻喜用五行【${lastResult.lockedElement}】动态锁定单蓝 ${String(lastResult.lockedBlue).padStart(2, '0')}`;
   } else {
@@ -1407,7 +1547,9 @@ function runDivination() {
   }
 
   if (complianceTag) {
-    if (lastResult.constraintsRelaxed) {
+    if (currentMode === 'pure_meihua') {
+      complianceTag.textContent = '☯️ 纯梅花直选: 零数学/概率演算 · 5 注蓝球不重样 · 号码范围合法';
+    } else if (lastResult.constraintsRelaxed) {
       complianceTag.innerHTML = `⚠️ 铁律校验: [降级] 未改动原注 · ${blueMsg} · ${ovMsg} · <span style="color:#fbbf24;">${lastResult.relaxationReason}</span>`;
     } else {
       complianceTag.textContent = `🔒 铁律校验通过: 未改动原注任何数字 · ${blueMsg} · ${ovMsg} · 单球频次 ≤ 2`;
@@ -1432,21 +1574,39 @@ function runDivination() {
     const isBlueFav = favSet.has(getBallWuxing(t.blue));
     const blueBallHtml = `<div class="ball ball-blue">${String(t.blue).padStart(2, '0')}${isBlueFav ? '<div class="fav-dot"></div>' : ''}</div>`;
 
-    card.innerHTML = `
-      <div class="ticket-top">
-        <span class="ticket-idx">第 ${i + 1} 注 (原排名 #${t.original_rank})</span>
-        <span>终审分: <b style="color: #60a5fa;">${t.final_meihua_score.toFixed(4)}</b></span>
-      </div>
-      <div class="balls-row">
-        ${redBallsHtml}
-        ${blueBallHtml}
-      </div>
-      <div class="ticket-footer">
-        <span>基底分: ${t.composite_score.toFixed(4)}</span>
-        <span>梅花契合: ${(t.meihua_score * 100).toFixed(1)}%</span>
-        <span>喜用球: ${t.matched_fav_reds.length}个</span>
-      </div>
-    `;
+    if (currentMode === 'pure_meihua') {
+      card.innerHTML = `
+        <div class="ticket-top">
+          <span class="ticket-idx">第 ${i + 1} 注 (${t.meihua_basis || '卦象直推'})</span>
+          <span>五行契合: <b style="color: #60a5fa;">${t.final_meihua_score.toFixed(2)}</b></span>
+        </div>
+        <div class="balls-row">
+          ${redBallsHtml}
+          ${blueBallHtml}
+        </div>
+        <div class="ticket-footer">
+          <span>取数: 纯梅花直推</span>
+          <span>蓝球五行: ${t.blue_wuxing || getBallWuxing(t.blue)}</span>
+          <span>喜用红球: ${t.matched_fav_reds.length}个</span>
+        </div>
+      `;
+    } else {
+      card.innerHTML = `
+        <div class="ticket-top">
+          <span class="ticket-idx">第 ${i + 1} 注 (原排名 #${t.original_rank})</span>
+          <span>终审分: <b style="color: #60a5fa;">${t.final_meihua_score.toFixed(4)}</b></span>
+        </div>
+        <div class="balls-row">
+          ${redBallsHtml}
+          ${blueBallHtml}
+        </div>
+        <div class="ticket-footer">
+          <span>基底分: ${t.composite_score.toFixed(4)}</span>
+          <span>梅花契合: ${(t.meihua_score * 100).toFixed(1)}%</span>
+          <span>喜用球: ${t.matched_fav_reds.length}个</span>
+        </div>
+      `;
+    }
     list.appendChild(card);
   });
 
@@ -1464,10 +1624,12 @@ document.getElementById('btn-copy-all').addEventListener('click', () => {
   if (!lastResult || !lastResult.selected) return;
   const lines = [];
   lines.push(`【双色球易数终审】目标期号: ${POOL_DATA?.meta?.target_issue || ''}`);
-  if (currentMode === 'jackpot' && lastResult.lockedElement && lastResult.lockedBlue) {
+  if (currentMode === 'pure_meihua') {
+    lines.push('选号模式: 纯梅花直选 (零数学演算 · 5不同蓝)');
+  } else if (currentMode === 'jackpot' && lastResult.lockedElement && lastResult.lockedBlue) {
     lines.push(`选号模式: 冲大奖型 (动态锁定五行【${lastResult.lockedElement}】单蓝: ${String(lastResult.lockedBlue).padStart(2, '0')})`);
   } else {
-    lines.push(`选号模式: 稳健保底型 (5不同蓝)`);
+    lines.push(`选号模式: 稳健科学池 (5不同蓝)`);
   }
   lines.push(`卦象: ${lastResult.hex.main.name}卦变${lastResult.hex.transformed.name}卦 (评级: ${lastResult.fortune.rating})`);
   lines.push(`五行喜用: ${lastResult.fortune.favored.join('、')}`);
@@ -1524,7 +1686,9 @@ function saveDivinationRecord(res, numbers, dt) {
       target_issue: String(POOL_DATA?.meta?.target_issue || ''),
       target_draw_date: POOL_DATA?.meta?.target_draw_date || '',
       mode: currentMode,
-      mode_name: currentMode === 'jackpot' ? `冲大奖型 (锁单蓝 ${res.lockedBlue ? String(res.lockedBlue).padStart(2, '0') : ''})` : '稳健保底',
+      mode_name: currentMode === 'pure_meihua'
+        ? '纯梅花直选'
+        : (currentMode === 'jackpot' ? `冲大奖型 (锁单蓝 ${res.lockedBlue ? String(res.lockedBlue).padStart(2, '0') : ''})` : '稳健科学池'),
       numbers: numbers,
       shichen: `${SHICHEN_NAMES[res.shichenNum - 1]} (${res.shichenNum})`,
       main_name: res.hex.main.name,

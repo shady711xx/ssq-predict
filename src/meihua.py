@@ -430,9 +430,9 @@ def validate_selected_tickets(
     # 5. Blue ball mode constraints
     blues = [int(t['blue']) for t in tickets]
     distinct_blues = len(set(blues))
-    if mode == 'balanced':
+    if mode in ('balanced', 'pure_meihua'):
         if distinct_blues != len(tickets):
-            relaxed_issues.append(f"稳健保底模式下蓝球未完全去重: 出现 {distinct_blues} 个独立蓝球 (期望 {len(tickets)} 个)")
+            relaxed_issues.append(f"{mode}模式下蓝球未完全去重: 出现 {distinct_blues} 个独立蓝球 (期望 {len(tickets)} 个)")
     elif mode == 'jackpot':
         if distinct_blues > 1:
             relaxed_issues.append(f"冲大奖模式下蓝球未锁定单蓝: 出现 {distinct_blues} 个不同蓝球")
@@ -461,6 +461,147 @@ def validate_selected_tickets(
     }
 
 
+def generate_pure_meihua_tickets(
+    purchase_dt: Optional[datetime] = None,
+    numbers: Optional[List[int]] = None,
+    target_count: int = 5,
+) -> Dict[str, Any]:
+    """Pure Meihua Yishu ticket generation (zero ML, zero game theory, zero randomness).
+
+    Derives 5 unique tickets deterministically from:
+    - Main, Mutual, and Transformed hexagrams (先天八卦数)
+    - Moving line & Shichen (动爻与时辰数)
+    - Favored Wuxing elements & Hetu correspondence (喜用五行与河图数理)
+    """
+    if purchase_dt is None:
+        purchase_dt = datetime.now()
+    if not numbers:
+        numbers = [3, 8]
+
+    shichen_num = get_shichen_num(purchase_dt)
+    shichen_name = get_shichen_name(purchase_dt)
+    upper_num, lower_num, moving_line = parse_user_numbers(numbers, shichen_num)
+
+    hex_info = calculate_hexagrams(upper_num, lower_num, moving_line)
+    hex_info['shichen_name'] = shichen_name
+    hex_info['purchase_time'] = purchase_dt.strftime('%Y-%m-%d %H:%M')
+
+    fortune = evaluate_divination_fortune(hex_info)
+    wuxing_weights = fortune['wuxing_weights']
+    favored_set = set(fortune['favored_elements'])
+
+    mut_u = hex_info['mutual']['upper_num']
+    mut_l = hex_info['mutual']['lower_num']
+    trans_u = hex_info['transformed']['upper_num']
+    trans_l = hex_info['transformed']['lower_num']
+    ti_num = hex_info['ti']['num']
+    yong_num = hex_info['yong']['num']
+    trans_yong_num = hex_info['trans_yong']['num']
+    sum_nums = sum(numbers)
+    num0 = numbers[0]
+
+    # 1. Select target_count distinct blue balls prioritizing favored Wuxing
+    blue_candidates = list(range(1, 17))
+    blue_candidates.sort(
+        key=lambda b: (
+            -wuxing_weights.get(get_ball_wuxing(b), 0.0),
+            (b * 7 + upper_num * 3 + lower_num * 5 + moving_line + shichen_num) % 16,
+            b,
+        )
+    )
+    chosen_blues = blue_candidates[:target_count]
+
+    # 2. Build Wuxing-aligned red ball pool (zero probability / ML)
+    all_reds_sorted = sorted(
+        range(1, 34),
+        key=lambda r: (-wuxing_weights.get(get_ball_wuxing(r), 0.0), r),
+    )
+    preferred_pool = [r for r in all_reds_sorted if wuxing_weights.get(get_ball_wuxing(r), 0.0) >= 0.0]
+    if len(preferred_pool) < 12:
+        preferred_pool = all_reds_sorted[:18]
+
+    perspectives = [
+        (f"本卦「{hex_info['main']['name']}」立极", [upper_num, lower_num, moving_line, shichen_num, upper_num + lower_num, upper_num * lower_num]),
+        (f"互卦「{hex_info['mutual']['name']}」推演", [mut_u, mut_l, moving_line, shichen_num + 1, mut_u + mut_l, sum_nums]),
+        (f"变卦「{hex_info['transformed']['name']}」归元", [trans_u, trans_l, moving_line, shichen_num + 2, trans_u + trans_l, trans_yong_num + ti_num]),
+        (f"体用「{hex_info['ti']['name']}/{hex_info['yong']['name']}」取象", [ti_num, yong_num, trans_yong_num, shichen_num + 3, ti_num + yong_num, num0]),
+        ("全卦五气合参", [upper_num + mut_u, lower_num + mut_l, trans_u + trans_l, moving_line + shichen_num, sum_nums + moving_line, ti_num * yong_num]),
+    ]
+
+    selected: List[Dict[str, Any]] = []
+    seen_red_sets = set()
+    pool_len = len(preferred_pool)
+
+    for i in range(target_count):
+        basis_name, seeds = perspectives[i % len(perspectives)]
+        attempt = 0
+        while True:
+            reds: List[int] = []
+            for k in range(6):
+                idx = (seeds[k] * (k + 1) + i * 7 + attempt * 3 + moving_line + shichen_num) % pool_len
+                while preferred_pool[idx] in reds:
+                    idx = (idx + 1) % pool_len
+                reds.append(preferred_pool[idx])
+            reds.sort()
+            red_tuple = tuple(reds)
+            if red_tuple not in seen_red_sets or attempt >= 20:
+                seen_red_sets.add(red_tuple)
+                break
+            attempt += 1
+
+        blue = chosen_blues[i]
+        raw_m = score_ticket_meihua(reds, blue, wuxing_weights)
+        matched_reds = [r for r in reds if get_ball_wuxing(r) in favored_set]
+        selected.append({
+            'original_rank': i + 1,
+            'reds': reds,
+            'blue': blue,
+            'composite_score': 0.0,
+            'meihua_score': round(float(raw_m), 4),
+            'norm_composite': 0.0,
+            'final_meihua_score': round(float(raw_m), 4),
+            'matched_favored_reds': matched_reds,
+            'matched_favored_blue': get_ball_wuxing(blue) in favored_set,
+            'red_wuxing': [get_ball_wuxing(r) for r in reds],
+            'blue_wuxing': get_ball_wuxing(blue),
+            'meihua_basis': basis_name,
+        })
+
+    actual_max_overlap = 0
+    for i in range(len(selected)):
+        for j in range(i + 1, len(selected)):
+            ov = len(set(selected[i]['reds']) & set(selected[j]['reds']))
+            if ov > actual_max_overlap:
+                actual_max_overlap = ov
+
+    validation = validate_selected_tickets(
+        selected,
+        mode='pure_meihua',
+        expected_count=target_count,
+        max_ball_freq=target_count,
+        max_pairwise_overlap=6,
+    )
+
+    return {
+        'purchase_time': purchase_dt.strftime('%Y-%m-%d %H:%M'),
+        'shichen': f"{shichen_name} ({shichen_num})",
+        'numbers': numbers,
+        'hexagram_info': hex_info,
+        'fortune': fortune,
+        'mode': 'pure_meihua',
+        'gamma': 1.0,
+        'selected_tickets': selected,
+        'ranked_pool': selected,
+        'constraints_relaxed': False,
+        'relaxation_reason': '',
+        'actual_max_overlap': actual_max_overlap,
+        'validation': validation,
+        'fallback_relaxed': False,
+        'locked_element': None,
+        'locked_blue': None,
+    }
+
+
 def select_meihua_tickets(
     candidate_pool: Any,
     purchase_dt: Optional[datetime] = None,
@@ -470,7 +611,7 @@ def select_meihua_tickets(
     target_count: int = 5,
     max_ball_freq: int = 2,
 ) -> Dict[str, Any]:
-    """Perform non-destructive Meihua final audit on candidate pool.
+    """Perform non-destructive Meihua final audit on candidate pool, or pure Meihua divination.
     
     CRITICAL INVARIANT:
     Tickets in candidate_pool are NEVER modified (no balls changed, swapped or replaced).
@@ -478,12 +619,18 @@ def select_meihua_tickets(
     
     Modes:
     - balanced: candidate_pool is a list of 20 tickets. Enforces distinct blues and max_ball_freq <= 2.
-    - jackpot: candidate_pool is a dict of 5 Wuxing buckets (or list). Dynamically locks 1 best bucket
-               based on 'blue_base_score + meihua_wuxing_score', then selects 5 tickets from its 8 tickets.
+    - pure_meihua: Zero ML/game-theory. Generates 5 tickets directly from hexagram & Hetu Wuxing.
+    - jackpot: candidate_pool is a dict of 5 Wuxing buckets (or list). Dynamically locks 1 best bucket.
     
     Returns:
         dict containing hexagram_info, fortune, selected_tickets, locked_element, locked_blue, etc.
     """
+    if mode == 'pure_meihua':
+        return generate_pure_meihua_tickets(
+            purchase_dt=purchase_dt,
+            numbers=numbers,
+            target_count=target_count,
+        )
     if purchase_dt is None:
         purchase_dt = datetime.now()
     if not numbers:

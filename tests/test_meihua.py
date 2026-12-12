@@ -422,3 +422,42 @@ def test_regression_counter_leak_fortune():
     assert fortune["rating"] == "偏克 · 慎出"
     assert fortune["color"] == "#ef4444"
     assert "气机偏逆" in fortune["description"]
+
+
+def test_pure_meihua_mode_zero_ml_and_valid_output():
+    """测试纯梅花直选模式 (pure_meihua): 不依赖候选池，零数学演算，输出 5 注合法且蓝球不重样"""
+    dt = datetime(2026, 12, 12, 21, 0)
+    res = select_meihua_tickets(
+        candidate_pool=None,
+        purchase_dt=dt,
+        numbers=[3, 8],
+        mode="pure_meihua",
+        target_count=5,
+    )
+    assert res["mode"] == "pure_meihua"
+    assert res["constraints_relaxed"] is False
+    assert res["validation"]["is_valid"] is True
+    assert res["validation"]["is_baseline_valid"] is True
+    assert len(res["selected_tickets"]) == 5
+
+    blues = [t["blue"] for t in res["selected_tickets"]]
+    assert len(set(blues)) == 5, "纯梅花模式 5 注蓝球应不重样"
+
+    for t in res["selected_tickets"]:
+        assert len(t["reds"]) == 6
+        assert len(set(t["reds"])) == 6
+        assert all(1 <= r <= 33 for r in t["reds"])
+        assert 1 <= t["blue"] <= 16
+        assert t.get("meihua_basis")
+
+    # Determinism check
+    res2 = select_meihua_tickets(
+        candidate_pool=None,
+        purchase_dt=dt,
+        numbers=[3, 8],
+        mode="pure_meihua",
+        target_count=5,
+    )
+    assert [t["reds"] for t in res["selected_tickets"]] == [t["reds"] for t in res2["selected_tickets"]]
+    assert [t["blue"] for t in res["selected_tickets"]] == [t["blue"] for t in res2["selected_tickets"]]
+

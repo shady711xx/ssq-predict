@@ -208,21 +208,32 @@ def cmd_meihua(args):
     mode = getattr(args, 'mode', 'balanced')
     gamma = getattr(args, 'gamma', 0.30)
 
-    # Check pool file
+    # Check pool file (pure_meihua does not depend on candidate pool)
     pool_file = os.path.join(config.DOCS_DATA_DIR, 'pool.json')
-    if not os.path.exists(pool_file):
-        print('ℹ️ 候选池文件不存在，正在即时生成当期 Top 20 候选池...')
-        export_frozen_candidate_pool()
+    target_issue = '纯梅花起卦'
+    draw_date_str = purchase_dt.strftime('%Y-%m-%d')
+    candidate_pool = None
 
-    with open(pool_file, 'r', encoding='utf-8') as f:
-        pool_json = json.load(f)
+    if mode == 'pure_meihua':
+        if os.path.exists(pool_file):
+            with open(pool_file, 'r', encoding='utf-8') as f:
+                pool_json = json.load(f)
+            target_issue = pool_json['meta'].get('target_issue', target_issue)
+            draw_date_str = pool_json['meta'].get('target_draw_date', draw_date_str)
+    else:
+        if not os.path.exists(pool_file):
+            print('ℹ️ 候选池文件不存在，正在即时生成当期 Top 20 候选池...')
+            export_frozen_candidate_pool()
 
-    target_issue = pool_json['meta']['target_issue']
-    draw_date_str = pool_json['meta']['target_draw_date']
-    candidate_pool = pool_json['pools'].get(mode)
-    if not candidate_pool:
-        print(f'❌ 模式 {mode} 在候选池中无数据。')
-        return
+        with open(pool_file, 'r', encoding='utf-8') as f:
+            pool_json = json.load(f)
+
+        target_issue = pool_json['meta']['target_issue']
+        draw_date_str = pool_json['meta']['target_draw_date']
+        candidate_pool = pool_json['pools'].get(mode)
+        if not candidate_pool:
+            print(f'❌ 模式 {mode} 在候选池中无数据。')
+            return
 
     # Divination selection
     result = meihua.select_meihua_tickets(
@@ -257,40 +268,61 @@ def cmd_meihua(args):
     avoided_str = ' / '.join(fortune['avoided_elements']) if fortune['avoided_elements'] else '无'
     print(f"   - 喜用五行: {favored_str} | 忌讳五行: {avoided_str}")
     print('-' * 85)
-    if mode == 'jackpot':
+    if mode == 'pure_meihua':
+        print("☯️ 终审精选 5 注号码 (模式: 纯梅花直选 · 零数学演算 · 由主互变卦与河图五行直接推演):")
+    elif mode == 'jackpot':
         print(f"🎯 终审精选 5 注号码 (模式: 冲大奖型, 动态锁定五行【{result.get('locked_element')}】蓝球: {result.get('locked_blue', 0):02d}, 梅花融合权重 gamma={gamma}):")
     else:
         print(f"🎯 终审精选 5 注号码 (模式: 稳健保底型, 梅花融合权重 gamma={gamma}):")
 
     table_data = []
-    for i, t in enumerate(selected):
-        reds_str = ' '.join(f"{r:02d}" for r in t['reds'])
-        fav_reds_str = ','.join(f"{r:02d}" for r in t.get('matched_favored_reds', [])) or '-'
-        table_data.append([
-            f"第 {i+1} 注",
-            f"原#{t.get('original_rank', t.get('rank', i+1))}",
-            reds_str,
-            f"{t['blue']:02d}",
-            f"{t.get('composite_score', 0):.4f}",
-            f"{t.get('meihua_score', 0):.4f}",
-            f"{t.get('final_meihua_score', 0):.4f}",
-            fav_reds_str,
-        ])
-
-    print(tabulate(
-        table_data,
-        headers=['序号', '池排名', '红球推荐 (6码)', '蓝球', '基底分', '梅花分', '终审分', '匹配喜用红球'],
-        tablefmt='grid'
-    ))
-    actual_ov = result.get('actual_max_overlap', 1)
-    ov_status = f"最大两两红球重叠: {actual_ov} (互斥达标)" if actual_ov <= 1 else f"最大两两红球重叠: {actual_ov} (降级达标)"
-    blue_info = f"动态锁定单蓝 {result.get('locked_blue', 0):02d}" if mode == 'jackpot' else "蓝球去重通过"
-
-    if result.get('constraints_relaxed'):
-        reason = result.get('relaxation_reason', '约束放宽')
-        print(f"⚠️ 铁律合规校验: [降级通过] 严禁改动原注任何数字 | {blue_info} | {ov_status} | 提示: {reason}")
+    if mode == 'pure_meihua':
+        for i, t in enumerate(selected):
+            reds_str = ' '.join(f"{r:02d}" for r in t['reds'])
+            fav_reds_str = ','.join(f"{r:02d}" for r in t.get('matched_favored_reds', [])) or '-'
+            table_data.append([
+                f"第 {i+1} 注",
+                t.get('meihua_basis', '-'),
+                reds_str,
+                f"{t['blue']:02d} ({t.get('blue_wuxing', '')})",
+                f"{t.get('meihua_score', 0):.2f}",
+                fav_reds_str,
+            ])
+        print(tabulate(
+            table_data,
+            headers=['序号', '易理取数依据', '红球直选 (6码)', '蓝球 (五行)', '五行契合度', '匹配喜用红球'],
+            tablefmt='grid'
+        ))
+        print("☯️ 合规校验: [纯梅花直选] 零概率/博弈论演算 · 5 注蓝球不重样 · 号码范围合法")
     else:
-        print(f"🔒 铁律合规校验: [通过] 严禁改动原注任何数字 | {blue_info} | {ov_status} | 单红球最高出现 <= 2 次")
+        for i, t in enumerate(selected):
+            reds_str = ' '.join(f"{r:02d}" for r in t['reds'])
+            fav_reds_str = ','.join(f"{r:02d}" for r in t.get('matched_favored_reds', [])) or '-'
+            table_data.append([
+                f"第 {i+1} 注",
+                f"原#{t.get('original_rank', t.get('rank', i+1))}",
+                reds_str,
+                f"{t['blue']:02d}",
+                f"{t.get('composite_score', 0):.4f}",
+                f"{t.get('meihua_score', 0):.4f}",
+                f"{t.get('final_meihua_score', 0):.4f}",
+                fav_reds_str,
+            ])
+
+        print(tabulate(
+            table_data,
+            headers=['序号', '池排名', '红球推荐 (6码)', '蓝球', '基底分', '梅花分', '终审分', '匹配喜用红球'],
+            tablefmt='grid'
+        ))
+        actual_ov = result.get('actual_max_overlap', 1)
+        ov_status = f"最大两两红球重叠: {actual_ov} (互斥达标)" if actual_ov <= 1 else f"最大两两红球重叠: {actual_ov} (降级达标)"
+        blue_info = f"动态锁定单蓝 {result.get('locked_blue', 0):02d}" if mode == 'jackpot' else "蓝球去重通过"
+
+        if result.get('constraints_relaxed'):
+            reason = result.get('relaxation_reason', '约束放宽')
+            print(f"⚠️ 铁律合规校验: [降级通过] 严禁改动原注任何数字 | {blue_info} | {ov_status} | 提示: {reason}")
+        else:
+            print(f"🔒 铁律合规校验: [通过] 严禁改动原注任何数字 | {blue_info} | {ov_status} | 单红球最高出现 <= 2 次")
     print('=' * 85)
 
 
@@ -677,7 +709,7 @@ def build_parser():
     p_meihua = subparsers.add_parser('meihua', help='现场梅花易数终审选号')
     p_meihua.add_argument('--numbers', nargs='+', default=['3', '8'], help='心动报数 (例如: 3 8 或 12 27)')
     p_meihua.add_argument('--time', type=str, default=None, help='购彩时间 (格式: YYYY-MM-DD HH:MM)')
-    p_meihua.add_argument('--mode', type=str, choices=['balanced', 'jackpot'], default='balanced', help='候选池模式')
+    p_meihua.add_argument('--mode', type=str, choices=['balanced', 'pure_meihua', 'jackpot'], default='balanced', help='选号模式 (balanced=稳健科学池, pure_meihua=纯梅花直选)')
     p_meihua.add_argument('--gamma', type=float, default=0.30, help='梅花权重 (默认: 0.30)')
 
     # run-daily
