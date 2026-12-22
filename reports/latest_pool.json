@@ -1,25 +1,38 @@
 {
   "meta": {
-    "generated_at": "2026-12-20 14:27:47",
-    "target_issue": "26147",
-    "target_draw_date": "2026-12-22 (周二)",
+    "generated_at": "2026-12-22 19:58:32",
+    "target_issue": "26148",
+    "target_draw_date": "2026-12-24 (周四)",
     "latest_draw": {
-      "issue": "26146",
-      "date": "2026-12-20",
+      "issue": "26147",
+      "date": "2026-12-22",
       "reds": [
-        2,
-        11,
-        13,
-        15,
-        25,
-        31
+        9,
+        10,
+        17,
+        19,
+        29,
+        33
       ],
-      "blue": 14
+      "blue": 12
     },
     "ev_timing": null,
     "consensus": null
   },
   "recent_draws": [
+    {
+      "issue": "26147",
+      "draw_date": "2026-12-22",
+      "reds": [
+        9,
+        10,
+        17,
+        19,
+        29,
+        33
+      ],
+      "blue": 12
+    },
     {
       "issue": "26146",
       "draw_date": "2026-12-20",
@@ -136,19 +149,6 @@
         27
       ],
       "blue": 10
-    },
-    {
-      "issue": "26137",
-      "draw_date": "2026-11-29",
-      "reds": [
-        2,
-        7,
-        9,
-        12,
-        18,
-        29
-      ],
-      "blue": 12
     }
   ],
   "pools": {
@@ -156,20 +156,46 @@
       {
         "rank": 1,
         "reds": [
+          9,
+          10,
+          22,
+          25,
+          30,
+          33
+        ],
+        "blue": 5,
+        "model_score": 0.5573,
+        "uniqueness_score": 0.825,
+        "composite_score": 0.882,
+        "sum_val": 129,
+        "odd_even": "3:3",
+        "ac_val": 8,
+        "consecutive": 1,
+        "tags": [
+          "含>31冷号",
+          "破除生日偏置",
+          "避开生日扎堆",
+          "反吉利偏置",
+          "无历史重号"
+        ]
+      },
+      {
+        "rank": 2,
+        "reds": [
           2,
-          7,
+          9,
+          14,
           20,
           21,
-          30,
           32
         ],
-        "blue": 8,
-        "model_score": 0.5598,
-        "uniqueness_score": 0.7635,
-        "composite_score": 0.8692,
-        "sum_val": 112,
+        "blue": 14,
+        "model_score": 0.5559,
+        "uniqueness_score": 0.8015,
+        "composite_score": 0.8613,
+        "sum_val": 98,
         "odd_even": "2:4",
-        "ac_val": 10,
+        "ac_val": 5,
         "consecutive": 1,
         "tags": [
           "含>31冷号",
@@ -180,100 +206,23 @@
         ]
       },
       {
-        "rank": 2,
-        "reds": [
-          2,
-          17,
-          22,
-          25,
-          30,
-          32
-        ],
-        "blue": 16,
-        "model_score": 0.5473,
-        "uniqueness_score": 0.7935,
-        "composite_score": 0.8375,
-        "sum_val": 128,
-        "odd_even": "2:4",
-        "ac_val": 7,
-        "consecutive": 0,
-        "tags": [
-          "含>31冷号",
-          "破除生日偏置",
-          "避开生日扎堆",
-          "反吉利偏置",
-          "无历史重号"
-        ]
-      },
-      {
         "rank": 3,
         "reds": [
-          9,
-          15,
+          14,
+          17,
           20,
-          22,
-          30,
-          32
-        ],
-        "blue": 1,
-        "model_score": 0.5559,
-        "uniqueness_score": 0.7275,
-        "composite_score": 0.8306,
-        "sum_val": 128,
-        "odd_even": "2:4",
-        "ac_val": 8,
-        "consecutive": 0,
-        "tags": [
-          "历史高重合(5红)",
-          "含>31冷号",
-          "破除生日偏置",
-          "避开生日扎堆",
-          "反吉利偏置"
-        ]
-      },
-      {
-        "rank": 4,
-        "reds": [
-          6,
-          9,
-          21,
-          22,
-          26,
-          27
-        ],
-        "blue": 5,
-        "model_score": 0.5659,
-        "uniqueness_score": 0.66,
-        "composite_score": 0.8285,
-        "sum_val": 111,
-        "odd_even": "3:3",
-        "ac_val": 8,
-        "consecutive": 2,
-        "tags": [
-          "避开生日扎堆",
-          "无历史重号",
-          "与上期完全隔离",
-          "奇偶均衡3:3"
-        ]
-      },
-      {
-        "rank": 5,
-        "reds": [
-          2,
-          21,
-          22,
-          24,
+          25,
           27,
           32
         ],
-        "blue": 4,
-        "model_score": 0.5383,
-        "uniqueness_score": 0.8315,
-        "composite_score": 0.8251,
-        "sum_val": 128,
-        "odd_even": "2:4",
-        "ac_val": 8,
-        "consecutive": 1,
+        "blue": 12,
+        "model_score": 0.5449,
+        "uniqueness_score": 0.845,
+        "composite_score": 0.8444,
+        "sum_val": 135,
+        "odd_even": "3:3",
+        "ac_val": 7,
+        "consecutive": 0,
         "tags": [
           "含>31冷号",
           "破除生日偏置",
@@ -283,23 +232,49 @@
         ]
       },
       {
-        "rank": 6,
+        "rank": 4,
         "reds": [
           9,
-          11,
-          18,
-          22,
-          26,
+          17,
+          21,
+          24,
+          30,
           32
         ],
-        "blue": 11,
-        "model_score": 0.5439,
-        "uniqueness_score": 0.7725,
-        "composite_score": 0.8104,
-        "sum_val": 118,
-        "odd_even": "2:4",
-        "ac_val": 9,
+        "blue": 8,
+        "model_score": 0.5407,
+        "uniqueness_score": 0.836,
+        "composite_score": 0.8216,
+        "sum_val": 133,
+        "odd_even": "3:3",
+        "ac_val": 8,
         "consecutive": 0,
+        "tags": [
+          "含>31冷号",
+          "破除生日偏置",
+          "避开生日扎堆",
+          "反吉利偏置",
+          "含反偏好冷号4"
+        ]
+      },
+      {
+        "rank": 5,
+        "reds": [
+          7,
+          9,
+          17,
+          18,
+          25,
+          32
+        ],
+        "blue": 15,
+        "model_score": 0.5483,
+        "uniqueness_score": 0.7815,
+        "composite_score": 0.8178,
+        "sum_val": 108,
+        "odd_even": "4:2",
+        "ac_val": 8,
+        "consecutive": 1,
         "tags": [
           "含>31冷号",
           "破除生日偏置",
@@ -308,53 +283,75 @@
         ]
       },
       {
-        "rank": 7,
+        "rank": 6,
         "reds": [
           7,
-          9,
-          14,
-          18,
-          19,
-          30
+          10,
+          15,
+          26,
+          30,
+          32
         ],
-        "blue": 14,
-        "model_score": 0.544,
-        "uniqueness_score": 0.689,
-        "composite_score": 0.7581,
-        "sum_val": 97,
-        "odd_even": "3:3",
-        "ac_val": 7,
-        "consecutive": 1,
+        "blue": 11,
+        "model_score": 0.5377,
+        "uniqueness_score": 0.8025,
+        "composite_score": 0.7881,
+        "sum_val": 120,
+        "odd_even": "2:4",
+        "ac_val": 10,
+        "consecutive": 0,
+        "tags": [
+          "含>31冷号",
+          "破除生日偏置",
+          "避开生日扎堆",
+          "反吉利偏置",
+          "无历史重号"
+        ]
+      },
+      {
+        "rank": 7,
+        "reds": [
+          9,
+          10,
+          16,
+          20,
+          22,
+          23
+        ],
+        "blue": 10,
+        "model_score": 0.5491,
+        "uniqueness_score": 0.6225,
+        "composite_score": 0.7198,
+        "sum_val": 100,
+        "odd_even": "2:4",
+        "ac_val": 6,
+        "consecutive": 2,
         "tags": [
           "避开生日扎堆",
-          "含反偏好冷号4",
-          "无历史重号",
-          "与上期完全隔离",
-          "奇偶均衡3:3"
+          "无历史重号"
         ]
       },
       {
         "rank": 8,
         "reds": [
           7,
-          8,
           10,
           14,
-          30,
-          33
+          20,
+          21,
+          26
         ],
-        "blue": 12,
-        "model_score": 0.5333,
-        "uniqueness_score": 0.7325,
-        "composite_score": 0.7422,
-        "sum_val": 102,
+        "blue": 1,
+        "model_score": 0.5528,
+        "uniqueness_score": 0.5975,
+        "composite_score": 0.7189,
+        "sum_val": 98,
         "odd_even": "2:4",
         "ac_val": 8,
         "consecutive": 1,
         "tags": [
           "历史高重合(5红)",
-          "含>31冷号",
-          "破除生日偏置",
+          "避开生日扎堆",
           "反吉利偏置",
           "含反偏好冷号4"
         ]
@@ -362,48 +359,49 @@
       {
         "rank": 9,
         "reds": [
-          2,
-          9,
-          14,
-          18,
-          21,
-          26
+          6,
+          10,
+          17,
+          27,
+          30,
+          33
         ],
-        "blue": 15,
-        "model_score": 0.557,
-        "uniqueness_score": 0.5765,
-        "composite_score": 0.7396,
-        "sum_val": 90,
-        "odd_even": "2:4",
-        "ac_val": 6,
+        "blue": 13,
+        "model_score": 0.5111,
+        "uniqueness_score": 0.834,
+        "composite_score": 0.7002,
+        "sum_val": 123,
+        "odd_even": "3:3",
+        "ac_val": 9,
         "consecutive": 0,
         "tags": [
-          "历史高重合(5红)",
+          "含>31冷号",
+          "破除生日偏置",
           "避开生日扎堆",
-          "含反偏好冷号4"
+          "反吉利偏置",
+          "无历史重号"
         ]
       },
       {
         "rank": 10,
         "reds": [
-          2,
-          7,
-          14,
-          24,
-          26,
-          33
+          4,
+          6,
+          17,
+          20,
+          22,
+          27
         ],
-        "blue": 3,
-        "model_score": 0.5098,
-        "uniqueness_score": 0.8225,
-        "composite_score": 0.7039,
-        "sum_val": 106,
+        "blue": 16,
+        "model_score": 0.5324,
+        "uniqueness_score": 0.5885,
+        "composite_score": 0.6304,
+        "sum_val": 96,
         "odd_even": "2:4",
         "ac_val": 7,
         "consecutive": 0,
         "tags": [
-          "含>31冷号",
-          "破除生日偏置",
+          "历史高重合(5红)",
           "避开生日扎堆",
           "反吉利偏置",
           "含反偏好冷号4"
@@ -412,150 +410,150 @@
       {
         "rank": 11,
         "reds": [
-          4,
-          6,
+          2,
           7,
           18,
           21,
+          25,
           27
         ],
-        "blue": 2,
-        "model_score": 0.5182,
-        "uniqueness_score": 0.65,
-        "composite_score": 0.6288,
-        "sum_val": 83,
-        "odd_even": "3:3",
-        "ac_val": 8,
-        "consecutive": 1,
+        "blue": 3,
+        "model_score": 0.5191,
+        "uniqueness_score": 0.6675,
+        "composite_score": 0.6267,
+        "sum_val": 100,
+        "odd_even": "4:2",
+        "ac_val": 10,
+        "consecutive": 0,
         "tags": [
-          "含反偏好冷号4",
+          "避开生日扎堆",
+          "反吉利偏置",
           "无历史重号",
-          "与上期完全隔离",
-          "奇偶均衡3:3"
+          "与上期完全隔离"
         ]
       },
       {
         "rank": 12,
         "reds": [
-          10,
+          2,
+          11,
           13,
-          14,
-          17,
-          24,
-          26
-        ],
-        "blue": 9,
-        "model_score": 0.5252,
-        "uniqueness_score": 0.5885,
-        "composite_score": 0.6183,
-        "sum_val": 104,
-        "odd_even": "2:4",
-        "ac_val": 7,
-        "consecutive": 1,
-        "tags": [
-          "历史高重合(5红)",
-          "避开生日扎堆",
-          "反吉利偏置",
-          "含反偏好冷号4"
-        ]
-      },
-      {
-        "rank": 13,
-        "reds": [
-          4,
-          10,
-          17,
-          20,
-          23,
-          33
-        ],
-        "blue": 7,
-        "model_score": 0.4796,
-        "uniqueness_score": 0.851,
-        "composite_score": 0.5995,
-        "sum_val": 107,
-        "odd_even": "3:3",
-        "ac_val": 4,
-        "consecutive": 0,
-        "tags": [
-          "含>31冷号",
-          "破除生日偏置",
-          "避开生日扎堆",
-          "反吉利偏置",
-          "含反偏好冷号4"
-        ]
-      },
-      {
-        "rank": 14,
-        "reds": [
-          1,
-          4,
-          8,
-          18,
-          19,
+          22,
+          26,
           27
         ],
-        "blue": 12,
-        "model_score": 0.5029,
-        "uniqueness_score": 0.65,
-        "composite_score": 0.5668,
-        "sum_val": 77,
+        "blue": 7,
+        "model_score": 0.5162,
+        "uniqueness_score": 0.681,
+        "composite_score": 0.6236,
+        "sum_val": 101,
         "odd_even": "3:3",
-        "ac_val": 10,
+        "ac_val": 8,
         "consecutive": 1,
         "tags": [
-          "含反偏好冷号4",
+          "避开生日扎堆",
+          "反吉利偏置",
           "无历史重号",
           "与上期完全隔离",
           "奇偶均衡3:3"
         ]
       },
       {
-        "rank": 15,
+        "rank": 13,
         "reds": [
-          10,
-          13,
+          7,
+          11,
+          14,
           16,
-          20,
-          25,
-          33
+          23,
+          30
         ],
-        "blue": 6,
-        "model_score": 0.4868,
-        "uniqueness_score": 0.741,
-        "composite_score": 0.5591,
-        "sum_val": 117,
+        "blue": 9,
+        "model_score": 0.5127,
+        "uniqueness_score": 0.701,
+        "composite_score": 0.6221,
+        "sum_val": 101,
         "odd_even": "3:3",
-        "ac_val": 9,
+        "ac_val": 6,
         "consecutive": 0,
         "tags": [
-          "历史高重合(5红)",
-          "含>31冷号",
-          "破除生日偏置",
           "避开生日扎堆",
-          "反吉利偏置"
+          "反吉利偏置",
+          "含反偏好冷号4",
+          "无历史重号",
+          "与上期完全隔离"
+        ]
+      },
+      {
+        "rank": 14,
+        "reds": [
+          2,
+          4,
+          16,
+          19,
+          25,
+          26
+        ],
+        "blue": 2,
+        "model_score": 0.5204,
+        "uniqueness_score": 0.5675,
+        "composite_score": 0.5684,
+        "sum_val": 92,
+        "odd_even": "2:4",
+        "ac_val": 10,
+        "consecutive": 1,
+        "tags": [
+          "历史高重合(5红)",
+          "避开生日扎堆",
+          "含反偏好冷号4"
+        ]
+      },
+      {
+        "rank": 15,
+        "reds": [
+          4,
+          5,
+          16,
+          18,
+          24,
+          29
+        ],
+        "blue": 12,
+        "model_score": 0.5023,
+        "uniqueness_score": 0.6425,
+        "composite_score": 0.5427,
+        "sum_val": 96,
+        "odd_even": "2:4",
+        "ac_val": 8,
+        "consecutive": 1,
+        "tags": [
+          "避开生日扎堆",
+          "含反偏好冷号4",
+          "无历史重号"
         ]
       },
       {
         "rank": 16,
         "reds": [
-          4,
-          8,
-          11,
-          13,
+          3,
+          12,
           16,
-          27
+          19,
+          22,
+          33
         ],
         "blue": 4,
-        "model_score": 0.5017,
-        "uniqueness_score": 0.644,
-        "composite_score": 0.5582,
-        "sum_val": 79,
+        "model_score": 0.4746,
+        "uniqueness_score": 0.804,
+        "composite_score": 0.533,
+        "sum_val": 105,
         "odd_even": "3:3",
-        "ac_val": 8,
+        "ac_val": 9,
         "consecutive": 0,
         "tags": [
-          "含反偏好冷号4",
+          "含>31冷号",
+          "破除生日偏置",
+          "避开生日扎堆",
           "无历史重号",
           "奇偶均衡3:3"
         ]
@@ -563,98 +561,99 @@
       {
         "rank": 17,
         "reds": [
-          5,
-          6,
-          8,
-          10,
-          13,
-          33
+          2,
+          4,
+          18,
+          21,
+          26,
+          29
         ],
-        "blue": 10,
-        "model_score": 0.4863,
-        "uniqueness_score": 0.69,
-        "composite_score": 0.5249,
-        "sum_val": 75,
-        "odd_even": "3:3",
-        "ac_val": 7,
-        "consecutive": 1,
+        "blue": 6,
+        "model_score": 0.5008,
+        "uniqueness_score": 0.6335,
+        "composite_score": 0.5308,
+        "sum_val": 100,
+        "odd_even": "2:4",
+        "ac_val": 8,
+        "consecutive": 0,
         "tags": [
-          "含>31冷号",
-          "破除生日偏置",
-          "月份区密集",
-          "无历史重号",
-          "奇偶均衡3:3"
+          "避开生日扎堆",
+          "含反偏好冷号4",
+          "无历史重号"
         ]
       },
       {
         "rank": 18,
         "reds": [
+          3,
           5,
-          6,
-          16,
-          19,
+          12,
+          14,
           24,
-          31
+          33
         ],
-        "blue": 14,
-        "model_score": 0.487,
-        "uniqueness_score": 0.674,
-        "composite_score": 0.5176,
-        "sum_val": 101,
+        "blue": 11,
+        "model_score": 0.4692,
+        "uniqueness_score": 0.815,
+        "composite_score": 0.5181,
+        "sum_val": 91,
         "odd_even": "3:3",
-        "ac_val": 10,
-        "consecutive": 1,
+        "ac_val": 5,
+        "consecutive": 0,
         "tags": [
-          "避开生日扎堆",
+          "含>31冷号",
+          "破除生日偏置",
+          "反吉利偏置",
           "含反偏好冷号4",
-          "无历史重号",
-          "奇偶均衡3:3"
+          "无历史重号"
         ]
       },
       {
         "rank": 19,
         "reds": [
-          3,
-          5,
-          12,
+          1,
+          4,
           13,
-          16,
+          18,
+          23,
           24
         ],
         "blue": 5,
-        "model_score": 0.4768,
-        "uniqueness_score": 0.665,
-        "composite_score": 0.4706,
-        "sum_val": 73,
+        "model_score": 0.4772,
+        "uniqueness_score": 0.71,
+        "composite_score": 0.4838,
+        "sum_val": 83,
         "odd_even": "3:3",
-        "ac_val": 8,
+        "ac_val": 9,
         "consecutive": 1,
         "tags": [
+          "避开生日扎堆",
           "反吉利偏置",
           "含反偏好冷号4",
           "无历史重号",
-          "奇偶均衡3:3"
+          "与上期完全隔离"
         ]
       },
       {
         "rank": 20,
         "reds": [
+          1,
+          5,
           6,
-          8,
-          11,
-          16,
-          20,
-          25
+          23,
+          24,
+          29
         ],
-        "blue": 13,
-        "model_score": 0.4806,
-        "uniqueness_score": 0.6015,
-        "composite_score": 0.4458,
-        "sum_val": 86,
-        "odd_even": "2:4",
+        "blue": 15,
+        "model_score": 0.4826,
+        "uniqueness_score": 0.6215,
+        "composite_score": 0.4494,
+        "sum_val": 88,
+        "odd_even": "4:2",
         "ac_val": 6,
-        "consecutive": 0,
+        "consecutive": 2,
         "tags": [
+          "含反偏好冷号4",
           "无历史重号"
         ]
       }
@@ -662,56 +661,55 @@
     "jackpot": {
       "水": {
         "element": "水",
-        "blue": 11,
-        "blue_score": 0.5177,
+        "blue": 1,
+        "blue_score": 0.5291,
         "tickets": [
           {
             "rank": 1,
             "reds": [
               2,
-              18,
+              3,
+              9,
+              14,
               22,
-              27,
-              30,
               32
             ],
-            "blue": 11,
-            "model_score": 0.553,
-            "uniqueness_score": 0.75,
-            "composite_score": 0.8292,
-            "sum_val": 131,
-            "odd_even": "1:5",
-            "ac_val": 9,
-            "consecutive": 0,
+            "blue": 1,
+            "model_score": 0.549,
+            "uniqueness_score": 0.7925,
+            "composite_score": 0.8237,
+            "sum_val": 82,
+            "odd_even": "2:4",
+            "ac_val": 10,
+            "consecutive": 1,
             "tags": [
               "含>31冷号",
               "破除生日偏置",
-              "避开生日扎堆",
               "反吉利偏置",
+              "含反偏好冷号4",
               "无历史重号"
             ]
           },
           {
             "rank": 2,
             "reds": [
-              4,
+              7,
               10,
               14,
               20,
-              25,
-              32
+              21,
+              26
             ],
-            "blue": 11,
-            "model_score": 0.541,
-            "uniqueness_score": 0.77,
-            "composite_score": 0.7937,
-            "sum_val": 105,
-            "odd_even": "1:5",
+            "blue": 1,
+            "model_score": 0.5528,
+            "uniqueness_score": 0.5975,
+            "composite_score": 0.7167,
+            "sum_val": 98,
+            "odd_even": "2:4",
             "ac_val": 8,
-            "consecutive": 0,
+            "consecutive": 1,
             "tags": [
-              "含>31冷号",
-              "破除生日偏置",
+              "历史高重合(5红)",
               "避开生日扎堆",
               "反吉利偏置",
               "含反偏好冷号4"
@@ -720,147 +718,149 @@
           {
             "rank": 3,
             "reds": [
-              5,
-              8,
-              9,
-              13,
-              15,
-              32
+              6,
+              16,
+              17,
+              19,
+              22,
+              30
             ],
-            "blue": 11,
-            "model_score": 0.518,
-            "uniqueness_score": 0.7425,
-            "composite_score": 0.6825,
-            "sum_val": 82,
-            "odd_even": "4:2",
-            "ac_val": 9,
+            "blue": 1,
+            "model_score": 0.5407,
+            "uniqueness_score": 0.6225,
+            "composite_score": 0.6833,
+            "sum_val": 110,
+            "odd_even": "2:4",
+            "ac_val": 7,
             "consecutive": 1,
             "tags": [
-              "含>31冷号",
-              "破除生日偏置",
+              "避开生日扎堆",
               "无历史重号"
             ]
           },
           {
             "rank": 4,
             "reds": [
-              10,
-              11,
-              17,
+              5,
+              12,
+              20,
               22,
-              23,
-              26
+              27,
+              33
             ],
-            "blue": 11,
-            "model_score": 0.521,
-            "uniqueness_score": 0.675,
-            "composite_score": 0.6503,
-            "sum_val": 109,
+            "blue": 1,
+            "model_score": 0.497,
+            "uniqueness_score": 0.825,
+            "composite_score": 0.6331,
+            "sum_val": 119,
             "odd_even": "3:3",
-            "ac_val": 7,
-            "consecutive": 2,
+            "ac_val": 8,
+            "consecutive": 0,
             "tags": [
+              "含>31冷号",
+              "破除生日偏置",
               "避开生日扎堆",
               "反吉利偏置",
-              "无历史重号",
-              "奇偶均衡3:3"
+              "无历史重号"
             ]
           },
           {
             "rank": 5,
             "reds": [
-              6,
+              2,
               7,
-              9,
+              15,
               16,
               25,
               27
             ],
-            "blue": 11,
-            "model_score": 0.5327,
-            "uniqueness_score": 0.5925,
-            "composite_score": 0.6434,
-            "sum_val": 90,
+            "blue": 1,
+            "model_score": 0.5199,
+            "uniqueness_score": 0.6675,
+            "composite_score": 0.6272,
+            "sum_val": 92,
             "odd_even": "4:2",
-            "ac_val": 7,
+            "ac_val": 9,
             "consecutive": 1,
             "tags": [
-              "无历史重号"
+              "避开生日扎堆",
+              "反吉利偏置",
+              "无历史重号",
+              "与上期完全隔离"
             ]
           },
           {
             "rank": 6,
             "reds": [
-              2,
-              6,
-              10,
-              13,
-              21,
-              31
+              11,
+              18,
+              20,
+              23,
+              25,
+              30
             ],
-            "blue": 11,
-            "model_score": 0.528,
+            "blue": 1,
+            "model_score": 0.5101,
             "uniqueness_score": 0.615,
-            "composite_score": 0.6392,
-            "sum_val": 83,
+            "composite_score": 0.5544,
+            "sum_val": 127,
             "odd_even": "3:3",
-            "ac_val": 7,
+            "ac_val": 4,
             "consecutive": 0,
             "tags": [
-              "含1组镜像号",
+              "历史高重合(5红)",
+              "避开生日扎堆",
               "反吉利偏置",
-              "无历史重号",
+              "与上期完全隔离",
               "奇偶均衡3:3"
             ]
           },
           {
             "rank": 7,
             "reds": [
+              1,
+              2,
               4,
               6,
-              19,
               24,
-              26,
-              30
+              33
             ],
-            "blue": 11,
-            "model_score": 0.5151,
-            "uniqueness_score": 0.605,
-            "composite_score": 0.5803,
-            "sum_val": 109,
-            "odd_even": "1:5",
-            "ac_val": 8,
-            "consecutive": 0,
+            "blue": 1,
+            "model_score": 0.491,
+            "uniqueness_score": 0.7175,
+            "composite_score": 0.5413,
+            "sum_val": 70,
+            "odd_even": "2:4",
+            "ac_val": 9,
+            "consecutive": 1,
             "tags": [
-              "避开生日扎堆",
-              "含反偏好冷号4",
-              "无历史重号",
-              "与上期完全隔离",
-              "奇偶偏斜1:5"
+              "含>31冷号",
+              "破除生日偏置",
+              "月份区密集",
+              "反吉利偏置",
+              "含反偏好冷号4"
             ]
           },
           {
             "rank": 8,
             "reds": [
-              1,
-              4,
-              8,
-              21,
-              27,
-              29
+              6,
+              9,
+              10,
+              15,
+              29,
+              31
             ],
-            "blue": 11,
-            "model_score": 0.4882,
-            "uniqueness_score": 0.6275,
-            "composite_score": 0.4861,
-            "sum_val": 90,
+            "blue": 1,
+            "model_score": 0.5081,
+            "uniqueness_score": 0.5925,
+            "composite_score": 0.5322,
+            "sum_val": 100,
             "odd_even": "4:2",
             "ac_val": 10,
-            "consecutive": 0,
+            "consecutive": 1,
             "tags": [
-              "含反偏好冷号4",
-              "无历史重号",
-              "与上期完全隔离"
+              "无历史重号"
             ]
           }
         ]
@@ -873,98 +873,21 @@
           {
             "rank": 1,
             "reds": [
-              10,
-              16,
-              21,
-              26,
+              14,
+              17,
+              20,
+              25,
               27,
               32
             ],
             "blue": 12,
-            "model_score": 0.5524,
-            "uniqueness_score": 0.7125,
-            "composite_score": 0.8022,
-            "sum_val": 132,
-            "odd_even": "2:4",
-            "ac_val": 3,
-            "consecutive": 1,
-            "tags": [
-              "历史高重合(5红)",
-              "含>31冷号",
-              "破除生日偏置",
-              "避开生日扎堆",
-              "与上期完全隔离"
-            ]
-          },
-          {
-            "rank": 2,
-            "reds": [
-              7,
-              9,
-              14,
-              17,
-              21,
-              22
-            ],
-            "blue": 12,
-            "model_score": 0.5682,
-            "uniqueness_score": 0.6125,
-            "composite_score": 0.8005,
-            "sum_val": 90,
-            "odd_even": "4:2",
-            "ac_val": 7,
-            "consecutive": 1,
-            "tags": [
-              "历史高重合(5红)",
-              "避开生日扎堆",
-              "反吉利偏置",
-              "含反偏好冷号4",
-              "与上期完全隔离"
-            ]
-          },
-          {
-            "rank": 3,
-            "reds": [
-              2,
-              4,
-              7,
-              15,
-              30,
-              31
-            ],
-            "blue": 12,
-            "model_score": 0.5404,
-            "uniqueness_score": 0.665,
-            "composite_score": 0.7223,
-            "sum_val": 89,
+            "model_score": 0.5449,
+            "uniqueness_score": 0.845,
+            "composite_score": 0.84,
+            "sum_val": 135,
             "odd_even": "3:3",
-            "ac_val": 10,
-            "consecutive": 1,
-            "tags": [
-              "反吉利偏置",
-              "含反偏好冷号4",
-              "无历史重号",
-              "奇偶均衡3:3"
-            ]
-          },
-          {
-            "rank": 4,
-            "reds": [
-              1,
-              4,
-              13,
-              14,
-              28,
-              32
-            ],
-            "blue": 12,
-            "model_score": 0.5127,
-            "uniqueness_score": 0.8225,
-            "composite_score": 0.7136,
-            "sum_val": 92,
-            "odd_even": "2:4",
-            "ac_val": 10,
-            "consecutive": 1,
+            "ac_val": 7,
+            "consecutive": 0,
             "tags": [
               "含>31冷号",
               "破除生日偏置",
@@ -974,97 +897,178 @@
             ]
           },
           {
-            "rank": 5,
+            "rank": 2,
             "reds": [
-              6,
               9,
-              20,
-              23,
-              24,
-              26
+              10,
+              14,
+              16,
+              21,
+              23
             ],
             "blue": 12,
-            "model_score": 0.5385,
-            "uniqueness_score": 0.6575,
-            "composite_score": 0.7097,
-            "sum_val": 108,
-            "odd_even": "2:4",
+            "model_score": 0.5576,
+            "uniqueness_score": 0.665,
+            "composite_score": 0.7786,
+            "sum_val": 93,
+            "odd_even": "3:3",
             "ac_val": 6,
             "consecutive": 1,
             "tags": [
               "避开生日扎堆",
               "含反偏好冷号4",
               "无历史重号",
-              "与上期完全隔离"
+              "奇偶均衡3:3"
+            ]
+          },
+          {
+            "rank": 3,
+            "reds": [
+              3,
+              5,
+              7,
+              19,
+              22,
+              32
+            ],
+            "blue": 12,
+            "model_score": 0.5281,
+            "uniqueness_score": 0.7725,
+            "composite_score": 0.7264,
+            "sum_val": 88,
+            "odd_even": "4:2",
+            "ac_val": 9,
+            "consecutive": 0,
+            "tags": [
+              "含>31冷号",
+              "破除生日偏置",
+              "反吉利偏置",
+              "无历史重号"
+            ]
+          },
+          {
+            "rank": 4,
+            "reds": [
+              2,
+              9,
+              13,
+              15,
+              25,
+              33
+            ],
+            "blue": 12,
+            "model_score": 0.5244,
+            "uniqueness_score": 0.75,
+            "composite_score": 0.6972,
+            "sum_val": 97,
+            "odd_even": "5:1",
+            "ac_val": 10,
+            "consecutive": 0,
+            "tags": [
+              "含>31冷号",
+              "破除生日偏置",
+              "避开生日扎堆",
+              "反吉利偏置",
+              "无历史重号"
+            ]
+          },
+          {
+            "rank": 5,
+            "reds": [
+              5,
+              12,
+              21,
+              26,
+              30,
+              33
+            ],
+            "blue": 12,
+            "model_score": 0.5124,
+            "uniqueness_score": 0.795,
+            "composite_score": 0.6768,
+            "sum_val": 127,
+            "odd_even": "3:3",
+            "ac_val": 7,
+            "consecutive": 0,
+            "tags": [
+              "含>31冷号",
+              "破除生日偏置",
+              "避开生日扎堆",
+              "含1组镜像号",
+              "反吉利偏置"
             ]
           },
           {
             "rank": 6,
             "reds": [
-              3,
-              8,
-              10,
-              18,
-              25,
-              30
+              2,
+              4,
+              7,
+              23,
+              26,
+              28
             ],
             "blue": 12,
-            "model_score": 0.5244,
-            "uniqueness_score": 0.5625,
-            "composite_score": 0.5901,
-            "sum_val": 94,
+            "model_score": 0.509,
+            "uniqueness_score": 0.5525,
+            "composite_score": 0.5107,
+            "sum_val": 90,
             "odd_even": "2:4",
-            "ac_val": 6,
+            "ac_val": 4,
             "consecutive": 0,
             "tags": [
-              "含1组镜像号",
-              "无历史重号"
+              "历史高重合(5红)",
+              "含反偏好冷号4",
+              "与上期完全隔离"
             ]
           },
           {
             "rank": 7,
             "reds": [
-              2,
-              5,
-              11,
               13,
               18,
-              27
+              19,
+              24,
+              28,
+              30
             ],
             "blue": 12,
-            "model_score": 0.5223,
-            "uniqueness_score": 0.5475,
-            "composite_score": 0.5717,
-            "sum_val": 76,
-            "odd_even": "4:2",
-            "ac_val": 8,
-            "consecutive": 0,
+            "model_score": 0.4916,
+            "uniqueness_score": 0.5675,
+            "composite_score": 0.4496,
+            "sum_val": 132,
+            "odd_even": "2:4",
+            "ac_val": 6,
+            "consecutive": 1,
             "tags": [
               "历史高重合(5红)",
-              "反吉利偏置"
+              "避开生日扎堆",
+              "含反偏好冷号4"
             ]
           },
           {
             "rank": 8,
             "reds": [
-              5,
-              12,
-              16,
-              19,
-              23,
+              1,
+              10,
+              11,
+              15,
+              29,
               31
             ],
             "blue": 12,
-            "model_score": 0.4723,
-            "uniqueness_score": 0.6225,
-            "composite_score": 0.4184,
-            "sum_val": 106,
-            "odd_even": "4:2",
-            "ac_val": 6,
-            "consecutive": 0,
+            "model_score": 0.4863,
+            "uniqueness_score": 0.465,
+            "composite_score": 0.3637,
+            "sum_val": 97,
+            "odd_even": "5:1",
+            "ac_val": 9,
+            "consecutive": 1,
             "tags": [
-              "避开生日扎堆",
-              "无历史重号"
+              "历史高重合(5红)",
+              "含1组镜像号",
+              "反吉利偏置",
+              "奇偶偏斜5:1"
             ]
           }
         ]
@@ -1072,52 +1076,26 @@
       "木": {
         "element": "木",
         "blue": 8,
-        "blue_score": 0.5524,
+        "blue_score": 0.381,
         "tickets": [
           {
             "rank": 1,
             "reds": [
-              2,
-              7,
-              20,
+              9,
+              17,
               21,
+              24,
               30,
               32
             ],
             "blue": 8,
-            "model_score": 0.5598,
-            "uniqueness_score": 0.7425,
-            "composite_score": 0.8519,
-            "sum_val": 112,
-            "odd_even": "2:4",
-            "ac_val": 10,
-            "consecutive": 1,
-            "tags": [
-              "含>31冷号",
-              "破除生日偏置",
-              "避开生日扎堆",
-              "含1组镜像号",
-              "反吉利偏置"
-            ]
-          },
-          {
-            "rank": 2,
-            "reds": [
-              10,
-              14,
-              17,
-              19,
-              31,
-              32
-            ],
-            "blue": 8,
-            "model_score": 0.521,
+            "model_score": 0.5407,
             "uniqueness_score": 0.815,
-            "composite_score": 0.7423,
-            "sum_val": 123,
+            "composite_score": 0.8042,
+            "sum_val": 133,
             "odd_even": "3:3",
-            "ac_val": 10,
-            "consecutive": 1,
+            "ac_val": 8,
+            "consecutive": 0,
             "tags": [
               "含>31冷号",
               "破除生日偏置",
@@ -1127,150 +1105,175 @@
             ]
           },
           {
-            "rank": 3,
+            "rank": 2,
             "reds": [
-              4,
               7,
-              14,
+              16,
               22,
-              25,
+              23,
+              26,
               33
             ],
             "blue": 8,
-            "model_score": 0.5312,
-            "uniqueness_score": 0.74,
-            "composite_score": 0.7343,
-            "sum_val": 105,
+            "model_score": 0.5205,
+            "uniqueness_score": 0.765,
+            "composite_score": 0.6908,
+            "sum_val": 127,
             "odd_even": "3:3",
-            "ac_val": 6,
-            "consecutive": 0,
+            "ac_val": 8,
+            "consecutive": 1,
             "tags": [
-              "历史高重合(5红)",
               "含>31冷号",
               "破除生日偏置",
               "避开生日扎堆",
-              "反吉利偏置"
-            ]
-          },
-          {
-            "rank": 4,
-            "reds": [
-              6,
-              13,
-              22,
-              27,
-              30,
-              31
-            ],
-            "blue": 8,
-            "model_score": 0.5477,
-            "uniqueness_score": 0.615,
-            "composite_score": 0.719,
-            "sum_val": 129,
-            "odd_even": "3:3",
-            "ac_val": 9,
-            "consecutive": 1,
-            "tags": [
-              "避开生日扎堆",
-              "含1组镜像号",
-              "反吉利偏置",
               "无历史重号",
               "奇偶均衡3:3"
             ]
           },
           {
-            "rank": 5,
+            "rank": 3,
             "reds": [
-              5,
-              9,
+              2,
               19,
-              26,
-              30,
+              20,
+              22,
+              27,
+              30
+            ],
+            "blue": 8,
+            "model_score": 0.5457,
+            "uniqueness_score": 0.5925,
+            "composite_score": 0.6848,
+            "sum_val": 120,
+            "odd_even": "2:4",
+            "ac_val": 8,
+            "consecutive": 1,
+            "tags": [
+              "避开生日扎堆",
+              "含1组镜像号",
+              "反吉利偏置",
+              "无历史重号"
+            ]
+          },
+          {
+            "rank": 4,
+            "reds": [
+              3,
+              10,
+              13,
+              29,
+              32,
               33
             ],
             "blue": 8,
-            "model_score": 0.5185,
-            "uniqueness_score": 0.7575,
-            "composite_score": 0.6944,
-            "sum_val": 122,
+            "model_score": 0.4936,
+            "uniqueness_score": 0.8175,
+            "composite_score": 0.6146,
+            "sum_val": 120,
             "odd_even": "4:2",
-            "ac_val": 6,
-            "consecutive": 0,
+            "ac_val": 8,
+            "consecutive": 1,
             "tags": [
-              "含>31冷号",
+              "含32/33冷号",
               "破除生日偏置",
               "避开生日扎堆",
+              "反吉利偏置",
+              "无历史重号"
+            ]
+          },
+          {
+            "rank": 5,
+            "reds": [
+              8,
+              14,
+              16,
+              21,
+              27,
+              31
+            ],
+            "blue": 8,
+            "model_score": 0.4981,
+            "uniqueness_score": 0.65,
+            "composite_score": 0.5277,
+            "sum_val": 117,
+            "odd_even": "3:3",
+            "ac_val": 8,
+            "consecutive": 0,
+            "tags": [
+              "避开生日扎堆",
+              "含反偏好冷号4",
               "无历史重号",
-              "与上期完全隔离"
+              "与上期完全隔离",
+              "奇偶均衡3:3"
             ]
           },
           {
             "rank": 6,
             "reds": [
               2,
-              13,
+              6,
+              7,
               17,
-              25,
-              26,
-              29
+              18,
+              28
             ],
             "blue": 8,
-            "model_score": 0.5212,
-            "uniqueness_score": 0.5175,
-            "composite_score": 0.5475,
-            "sum_val": 112,
-            "odd_even": "4:2",
-            "ac_val": 8,
-            "consecutive": 1,
+            "model_score": 0.5064,
+            "uniqueness_score": 0.5625,
+            "composite_score": 0.5065,
+            "sum_val": 78,
+            "odd_even": "2:4",
+            "ac_val": 6,
+            "consecutive": 2,
             "tags": [
-              "历史高重合(5红)",
-              "避开生日扎堆"
+              "无历史重号"
             ]
           },
           {
             "rank": 7,
             "reds": [
-              3,
-              5,
-              11,
-              14,
-              16,
-              21
-            ],
-            "blue": 8,
-            "model_score": 0.5091,
-            "uniqueness_score": 0.5375,
-            "composite_score": 0.5117,
-            "sum_val": 70,
-            "odd_even": "4:2",
-            "ac_val": 7,
-            "consecutive": 0,
-            "tags": [
-              "历史高重合(5红)",
-              "反吉利偏置",
-              "含反偏好冷号4"
-            ]
-          },
-          {
-            "rank": 8,
-            "reds": [
+              1,
               4,
-              5,
-              10,
+              11,
               15,
-              23,
-              29
+              25,
+              26
             ],
             "blue": 8,
-            "model_score": 0.4904,
-            "uniqueness_score": 0.6125,
-            "composite_score": 0.4852,
-            "sum_val": 86,
+            "model_score": 0.4899,
+            "uniqueness_score": 0.6275,
+            "composite_score": 0.4803,
+            "sum_val": 82,
             "odd_even": "4:2",
             "ac_val": 7,
             "consecutive": 1,
             "tags": [
               "反吉利偏置",
+              "含反偏好冷号4",
+              "无历史重号",
+              "与上期完全隔离"
+            ]
+          },
+          {
+            "rank": 8,
+            "reds": [
+              8,
+              15,
+              18,
+              20,
+              24,
+              29
+            ],
+            "blue": 8,
+            "model_score": 0.4792,
+            "uniqueness_score": 0.6125,
+            "composite_score": 0.4275,
+            "sum_val": 114,
+            "odd_even": "2:4",
+            "ac_val": 8,
+            "consecutive": 0,
+            "tags": [
+              "避开生日扎堆",
               "含反偏好冷号4",
               "无历史重号"
             ]
@@ -1280,209 +1283,209 @@
       "金": {
         "element": "金",
         "blue": 14,
-        "blue_score": 0.923,
+        "blue_score": 0.8411,
         "tickets": [
           {
             "rank": 1,
             "reds": [
-              1,
-              6,
+              2,
               9,
-              24,
-              26,
+              14,
+              20,
+              21,
               32
             ],
             "blue": 14,
-            "model_score": 0.5434,
-            "uniqueness_score": 0.8075,
-            "composite_score": 0.8281,
+            "model_score": 0.5559,
+            "uniqueness_score": 0.8225,
+            "composite_score": 0.8705,
             "sum_val": 98,
             "odd_even": "2:4",
-            "ac_val": 8,
-            "consecutive": 0,
+            "ac_val": 5,
+            "consecutive": 1,
             "tags": [
               "含>31冷号",
               "破除生日偏置",
-              "含反偏好冷号4",
-              "大众回避蓝",
-              "无历史重号"
+              "避开生日扎堆",
+              "含1组镜像号",
+              "反吉利偏置"
             ]
           },
           {
             "rank": 2,
             "reds": [
-              13,
-              14,
-              22,
-              25,
-              31,
+              1,
+              4,
+              17,
+              27,
+              30,
               32
             ],
             "blue": 14,
-            "model_score": 0.5474,
-            "uniqueness_score": 0.77,
-            "composite_score": 0.8197,
-            "sum_val": 137,
+            "model_score": 0.5227,
+            "uniqueness_score": 0.875,
+            "composite_score": 0.7688,
+            "sum_val": 111,
             "odd_even": "3:3",
             "ac_val": 7,
-            "consecutive": 2,
+            "consecutive": 0,
             "tags": [
-              "历史高重合(5红)",
               "含>31冷号",
               "破除生日偏置",
               "避开生日扎堆",
-              "含1组镜像号"
+              "反吉利偏置",
+              "含反偏好冷号4"
             ]
           },
           {
             "rank": 3,
             "reds": [
-              2,
               7,
-              9,
-              15,
-              16,
-              22
-            ],
-            "blue": 14,
-            "model_score": 0.5609,
-            "uniqueness_score": 0.645,
-            "composite_score": 0.7922,
-            "sum_val": 71,
-            "odd_even": "3:3",
-            "ac_val": 6,
-            "consecutive": 1,
-            "tags": [
-              "大众回避蓝",
-              "无历史重号",
-              "奇偶均衡3:3"
-            ]
-          },
-          {
-            "rank": 4,
-            "reds": [
-              5,
               10,
-              14,
               16,
-              27,
-              30
-            ],
-            "blue": 14,
-            "model_score": 0.5474,
-            "uniqueness_score": 0.6425,
-            "composite_score": 0.7359,
-            "sum_val": 102,
-            "odd_even": "2:4",
-            "ac_val": 9,
-            "consecutive": 0,
-            "tags": [
-              "历史高重合(5红)",
-              "避开生日扎堆",
-              "反吉利偏置",
-              "含反偏好冷号4",
-              "大众回避蓝"
-            ]
-          },
-          {
-            "rank": 5,
-            "reds": [
-              4,
-              7,
+              18,
               20,
-              21,
-              26,
-              29
-            ],
-            "blue": 14,
-            "model_score": 0.5244,
-            "uniqueness_score": 0.635,
-            "composite_score": 0.6377,
-            "sum_val": 107,
-            "odd_even": "3:3",
-            "ac_val": 8,
-            "consecutive": 1,
-            "tags": [
-              "历史高重合(5红)",
-              "避开生日扎堆",
-              "含反偏好冷号4",
-              "大众回避蓝",
-              "与上期完全隔离"
-            ]
-          },
-          {
-            "rank": 6,
-            "reds": [
-              10,
-              13,
-              15,
-              21,
-              23,
               33
             ],
             "blue": 14,
-            "model_score": 0.494,
-            "uniqueness_score": 0.78,
-            "composite_score": 0.6099,
-            "sum_val": 115,
-            "odd_even": "5:1",
-            "ac_val": 7,
+            "model_score": 0.5331,
+            "uniqueness_score": 0.8025,
+            "composite_score": 0.7655,
+            "sum_val": 104,
+            "odd_even": "2:4",
+            "ac_val": 8,
             "consecutive": 0,
             "tags": [
               "含>31冷号",
               "破除生日偏置",
               "避开生日扎堆",
-              "反吉利偏置",
-              "大众回避蓝"
-            ]
-          },
-          {
-            "rank": 7,
-            "reds": [
-              3,
-              6,
-              8,
-              10,
-              20,
-              25
-            ],
-            "blue": 14,
-            "model_score": 0.524,
-            "uniqueness_score": 0.5475,
-            "composite_score": 0.5786,
-            "sum_val": 72,
-            "odd_even": "2:4",
-            "ac_val": 7,
-            "consecutive": 0,
-            "tags": [
-              "月份区密集",
               "大众回避蓝",
               "无历史重号"
             ]
           },
           {
-            "rank": 8,
+            "rank": 4,
             "reds": [
-              1,
               2,
-              17,
-              18,
-              21,
-              28
+              5,
+              7,
+              22,
+              25,
+              29
             ],
             "blue": 14,
-            "model_score": 0.4901,
-            "uniqueness_score": 0.675,
-            "composite_score": 0.525,
-            "sum_val": 87,
-            "odd_even": "3:3",
+            "model_score": 0.5334,
+            "uniqueness_score": 0.6525,
+            "composite_score": 0.6725,
+            "sum_val": 90,
+            "odd_even": "4:2",
             "ac_val": 8,
-            "consecutive": 2,
+            "consecutive": 0,
+            "tags": [
+              "反吉利偏置",
+              "大众回避蓝",
+              "无历史重号"
+            ]
+          },
+          {
+            "rank": 5,
+            "reds": [
+              6,
+              10,
+              14,
+              17,
+              23,
+              31
+            ],
+            "blue": 14,
+            "model_score": 0.5199,
+            "uniqueness_score": 0.725,
+            "composite_score": 0.6633,
+            "sum_val": 101,
+            "odd_even": "3:3",
+            "ac_val": 7,
+            "consecutive": 0,
+            "tags": [
+              "避开生日扎堆",
+              "反吉利偏置",
+              "含反偏好冷号4",
+              "大众回避蓝",
+              "无历史重号"
+            ]
+          },
+          {
+            "rank": 6,
+            "reds": [
+              9,
+              12,
+              18,
+              19,
+              26,
+              30
+            ],
+            "blue": 14,
+            "model_score": 0.531,
+            "uniqueness_score": 0.5925,
+            "composite_score": 0.6251,
+            "sum_val": 114,
+            "odd_even": "2:4",
+            "ac_val": 9,
+            "consecutive": 1,
+            "tags": [
+              "避开生日扎堆",
+              "吉利尾数扎堆",
+              "大众回避蓝",
+              "无历史重号"
+            ]
+          },
+          {
+            "rank": 7,
+            "reds": [
+              1,
+              5,
+              23,
+              24,
+              26,
+              33
+            ],
+            "blue": 14,
+            "model_score": 0.4846,
+            "uniqueness_score": 0.8525,
+            "composite_score": 0.6001,
+            "sum_val": 112,
+            "odd_even": "4:2",
+            "ac_val": 10,
+            "consecutive": 1,
+            "tags": [
+              "含>31冷号",
+              "破除生日偏置",
+              "避开生日扎堆",
+              "反吉利偏置",
+              "含反偏好冷号4"
+            ]
+          },
+          {
+            "rank": 8,
+            "reds": [
+              3,
+              6,
+              16,
+              19,
+              21,
+              27
+            ],
+            "blue": 14,
+            "model_score": 0.514,
+            "uniqueness_score": 0.6525,
+            "composite_score": 0.5938,
+            "sum_val": 92,
+            "odd_even": "4:2",
+            "ac_val": 8,
+            "consecutive": 0,
             "tags": [
               "避开生日扎堆",
               "大众回避蓝",
-              "无历史重号",
-              "奇偶均衡3:3"
+              "无历史重号"
             ]
           }
         ]
@@ -1490,30 +1493,30 @@
       "土": {
         "element": "土",
         "blue": 15,
-        "blue_score": 0.7638,
+        "blue_score": 0.865,
         "tickets": [
           {
             "rank": 1,
             "reds": [
-              2,
-              14,
-              22,
-              23,
-              26,
-              27
+              7,
+              9,
+              17,
+              18,
+              25,
+              32
             ],
             "blue": 15,
-            "model_score": 0.5551,
-            "uniqueness_score": 0.7025,
-            "composite_score": 0.8065,
-            "sum_val": 114,
-            "odd_even": "2:4",
-            "ac_val": 7,
-            "consecutive": 2,
+            "model_score": 0.5483,
+            "uniqueness_score": 0.8025,
+            "composite_score": 0.8272,
+            "sum_val": 108,
+            "odd_even": "4:2",
+            "ac_val": 8,
+            "consecutive": 1,
             "tags": [
+              "含>31冷号",
+              "破除生日偏置",
               "避开生日扎堆",
-              "反吉利偏置",
-              "含反偏好冷号4",
               "大众回避蓝",
               "无历史重号"
             ]
@@ -1521,51 +1524,51 @@
           {
             "rank": 2,
             "reds": [
-              3,
-              6,
-              15,
-              22,
-              25,
+              4,
+              10,
+              20,
+              21,
+              27,
               32
             ],
             "blue": 15,
-            "model_score": 0.5255,
-            "uniqueness_score": 0.855,
-            "composite_score": 0.7868,
-            "sum_val": 103,
-            "odd_even": "3:3",
-            "ac_val": 6,
-            "consecutive": 0,
+            "model_score": 0.5374,
+            "uniqueness_score": 0.8525,
+            "composite_score": 0.8143,
+            "sum_val": 114,
+            "odd_even": "2:4",
+            "ac_val": 7,
+            "consecutive": 1,
             "tags": [
               "含>31冷号",
               "破除生日偏置",
               "避开生日扎堆",
               "反吉利偏置",
-              "大众回避蓝"
+              "含反偏好冷号4"
             ]
           },
           {
             "rank": 3,
             "reds": [
               2,
-              9,
               11,
+              14,
+              18,
               21,
-              31,
-              32
+              22
             ],
             "blue": 15,
-            "model_score": 0.5315,
-            "uniqueness_score": 0.8025,
-            "composite_score": 0.7766,
-            "sum_val": 106,
-            "odd_even": "4:2",
-            "ac_val": 9,
+            "model_score": 0.5364,
+            "uniqueness_score": 0.7175,
+            "composite_score": 0.7255,
+            "sum_val": 88,
+            "odd_even": "2:4",
+            "ac_val": 7,
             "consecutive": 1,
             "tags": [
-              "含>31冷号",
-              "破除生日偏置",
+              "避开生日扎堆",
               "反吉利偏置",
+              "含反偏好冷号4",
               "大众回避蓝",
               "无历史重号"
             ]
@@ -1573,130 +1576,129 @@
           {
             "rank": 4,
             "reds": [
+              3,
               9,
               10,
-              14,
-              18,
-              20,
-              29
+              23,
+              24,
+              30
             ],
             "blue": 15,
-            "model_score": 0.5263,
-            "uniqueness_score": 0.6875,
-            "composite_score": 0.68,
-            "sum_val": 100,
-            "odd_even": "2:4",
-            "ac_val": 7,
-            "consecutive": 1,
+            "model_score": 0.5398,
+            "uniqueness_score": 0.665,
+            "composite_score": 0.7063,
+            "sum_val": 99,
+            "odd_even": "3:3",
+            "ac_val": 4,
+            "consecutive": 2,
             "tags": [
-              "避开生日扎堆",
-              "含反偏好冷号4",
-              "大众回避蓝",
-              "无历史重号",
-              "与上期完全隔离"
-            ]
-          },
-          {
-            "rank": 5,
-            "reds": [
-              1,
-              5,
-              7,
-              25,
-              30,
-              33
-            ],
-            "blue": 15,
-            "model_score": 0.4957,
-            "uniqueness_score": 0.75,
-            "composite_score": 0.597,
-            "sum_val": 101,
-            "odd_even": "5:1",
-            "ac_val": 10,
-            "consecutive": 0,
-            "tags": [
-              "含>31冷号",
-              "破除生日偏置",
+              "含1组镜像号",
               "反吉利偏置",
+              "含反偏好冷号4",
               "大众回避蓝",
               "无历史重号"
             ]
           },
           {
-            "rank": 6,
+            "rank": 5,
             "reds": [
-              1,
-              6,
-              10,
+              7,
               16,
-              24,
-              27
+              22,
+              26,
+              28,
+              30
             ],
             "blue": 15,
-            "model_score": 0.5106,
-            "uniqueness_score": 0.6275,
-            "composite_score": 0.5769,
-            "sum_val": 84,
-            "odd_even": "2:4",
-            "ac_val": 10,
+            "model_score": 0.5341,
+            "uniqueness_score": 0.54,
+            "composite_score": 0.6047,
+            "sum_val": 129,
+            "odd_even": "1:5",
+            "ac_val": 7,
             "consecutive": 0,
             "tags": [
-              "含1组镜像号",
+              "历史高重合(5红)",
+              "避开生日扎堆",
+              "大众回避蓝",
+              "与上期完全隔离",
+              "奇偶偏斜1:5"
+            ]
+          },
+          {
+            "rank": 6,
+            "reds": [
+              14,
+              17,
+              19,
+              20,
+              28,
+              29
+            ],
+            "blue": 15,
+            "model_score": 0.4948,
+            "uniqueness_score": 0.695,
+            "composite_score": 0.5426,
+            "sum_val": 127,
+            "odd_even": "3:3",
+            "ac_val": 7,
+            "consecutive": 2,
+            "tags": [
+              "避开生日扎堆",
               "含反偏好冷号4",
               "大众回避蓝",
               "无历史重号",
-              "与上期完全隔离"
+              "奇偶均衡3:3"
             ]
           },
           {
             "rank": 7,
             "reds": [
-              4,
-              8,
-              13,
-              17,
-              24,
-              31
+              2,
+              3,
+              12,
+              15,
+              19,
+              26
             ],
             "blue": 15,
-            "model_score": 0.4886,
-            "uniqueness_score": 0.695,
-            "composite_score": 0.5321,
-            "sum_val": 97,
+            "model_score": 0.4961,
+            "uniqueness_score": 0.645,
+            "composite_score": 0.5165,
+            "sum_val": 77,
             "odd_even": "3:3",
-            "ac_val": 7,
-            "consecutive": 0,
+            "ac_val": 9,
+            "consecutive": 1,
             "tags": [
-              "避开生日扎堆",
-              "含1组镜像号",
-              "反吉利偏置",
-              "含反偏好冷号4",
-              "大众回避蓝"
+              "大众回避蓝",
+              "无历史重号",
+              "奇偶均衡3:3"
             ]
           },
           {
             "rank": 8,
             "reds": [
               5,
-              8,
-              15,
-              16,
-              18,
-              21
+              6,
+              17,
+              21,
+              23,
+              31
             ],
             "blue": 15,
-            "model_score": 0.4908,
-            "uniqueness_score": 0.675,
-            "composite_score": 0.5279,
-            "sum_val": 83,
-            "odd_even": "3:3",
-            "ac_val": 6,
+            "model_score": 0.498,
+            "uniqueness_score": 0.63,
+            "composite_score": 0.5148,
+            "sum_val": 103,
+            "odd_even": "5:1",
+            "ac_val": 10,
             "consecutive": 1,
             "tags": [
               "避开生日扎堆",
+              "反吉利偏置",
               "大众回避蓝",
               "无历史重号",
-              "奇偶均衡3:3"
+              "奇偶偏斜5:1"
             ]
           }
         ]
